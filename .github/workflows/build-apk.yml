@@ -32,8 +32,30 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Preinstalled Android SDK
+        shell: bash
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "Using Android SDK at: $SDK_DIR"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "Android SDK directory not found at $SDK_DIR"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+          if [ -d "$SDK_DIR/cmdline-tools/latest/bin" ]; then
+            echo "$SDK_DIR/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+            SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          else
+            SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -n "${SDKMANAGER:-}" ] && [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-35" "build-tools;35.0.0" || true
+          else
+            echo "sdkmanager not found, relying on preinstalled SDK components."
+          fi
 
       - name: Install ImageMagick for Android launcher icons
         run: sudo apt-get update && sudo apt-get install -y imagemagick
@@ -45,30 +67,35 @@ jobs:
         run: npm run build
 
       - name: Install Capacitor & create Android project
+        shell: bash
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          set -euo pipefail
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
+          echo "sdk.dir=${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" > android/local.properties
 
       - name: Apply BARGARAY app name, icons & dark theme
+        shell: bash
         run: |
-          # Set launcher icons across all Android mipmap densities
+          set -euo pipefail
           RES="android/app/src/main/res"
           SRC_ICON="public/pwa-512x512.png"
           SRC_MASKABLE="public/pwa-maskable-512x512.png"
+          IM="$(command -v magick || command -v convert)"
 
           generate_icons() {
             DIR="$1"
             SIZE="$2"
             mkdir -p "$RES/$DIR"
-            convert "$SRC_ICON" -resize "${SIZE}x${SIZE}" "$RES/$DIR/ic_launcher.png"
-            convert "$SRC_ICON" -resize "${SIZE}x${SIZE}" \
+            "$IM" "$SRC_ICON" -resize "${SIZE}x${SIZE}" "$RES/$DIR/ic_launcher.png"
+            "$IM" "$SRC_ICON" -resize "${SIZE}x${SIZE}" \
               \( +clone -alpha extract -draw "fill black polygon 0,0 0,$SIZE $SIZE,$SIZE $SIZE,0" \
                  -fill white -draw "circle $((SIZE/2)),$((SIZE/2)) $((SIZE/2)),0" \) \
               -alpha off -compose CopyOpacity -composite "$RES/$DIR/ic_launcher_round.png"
-            convert "$SRC_MASKABLE" -resize "${SIZE}x${SIZE}" "$RES/$DIR/ic_launcher_foreground.png"
+            "$IM" "$SRC_MASKABLE" -resize "${SIZE}x${SIZE}" "$RES/$DIR/ic_launcher_foreground.png"
           }
 
           generate_icons "mipmap-mdpi" 48
@@ -77,17 +104,14 @@ jobs:
           generate_icons "mipmap-xxhdpi" 144
           generate_icons "mipmap-xxxhdpi" 192
 
-          # Ensure adaptive icon background matches BARGARAY obsidian theme
-          if [ -f "$RES/values/ic_launcher_background.xml" ]; then
-            cat > "$RES/values/ic_launcher_background.xml" <<'XML'
+          mkdir -p "$RES/values"
+          cat > "$RES/values/ic_launcher_background.xml" <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <color name="ic_launcher_background">#0F131A</color>
           </resources>
           XML
-          fi
 
-          # Ensure app name is BARGARAY
           cat > "$RES/values/strings.xml" <<'XML'
           <?xml version='1.0' encoding='utf-8'?>
           <resources>
@@ -98,7 +122,6 @@ jobs:
           </resources>
           XML
 
-          # Remove default Capacitor adaptive foreground sizing clipping by using clean full icon
           if [ -d "$RES/mipmap-anydpi-v26" ]; then
             cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
@@ -114,10 +137,13 @@ jobs:
 
       - name: Build Debug APK with Gradle
         working-directory: android
+        shell: bash
         run: |
+          set -euo pipefail
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk ../BARGARAY.apk
+          ls -lh ../BARGARAY.apk
 
       - name: Upload BARGARAY APK Artifact
         uses: actions/upload-artifact@v4
