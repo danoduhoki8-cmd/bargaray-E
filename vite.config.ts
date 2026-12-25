@@ -22,8 +22,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'BARGARAY',
-          short_name: 'BARGARAY',
+          name: 'BARGARAY-e',
+          short_name: 'BARGARAY-e',
           description:
             'یاریا ئیمپۆستەر ب زمانێ کوردی (بادینی) — یارییەکا جڤاکی یا کۆمەکا هەڤالان ل سەر ئێک مۆبایل، بێ ئینتەرنێت کار دکەت.',
           theme_color: '#0C0F14',

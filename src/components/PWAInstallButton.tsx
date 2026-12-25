@@ -60,7 +60,7 @@ export const PWAInstallButton: React.FC<{ variant?: 'compact' | 'card' }> = ({
               >
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-extrabold text-stone-900 dark:text-stone-100">
-                    دامەزراندنا BARGARAY ل سەر ئایفۆنێ
+                    دامەزراندنا <span dir="ltr">BARGARAY-e</span> ل سەر ئایفۆنێ
                   </h3>
                   <button
                     type="button"

@@ -228,14 +228,15 @@ export default function App() {
           type="button"
           onClick={handleBackToSetup}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer"
-          aria-label="BARGARAY سەرەتا"
+          aria-label="BARGARAY-e سەرەتا"
         >
           <BrandLogo size={32} />
           <span
+            dir="ltr"
             className="text-lg font-extrabold tracking-tight text-stone-900 dark:text-white"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            BARGARAY
+            BARGARAY-e
           </span>
         </button>
 
@@ -346,10 +347,11 @@ export default function App() {
         id="app-footer"
       >
         <span
+          dir="ltr"
           className="font-bold tracking-tight"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          BARGARAY
+          BARGARAY-e
         </span>
         <span aria-hidden="true">·</span>
         <span>یاریا ئیمپۆستەر ب بادینی</span>

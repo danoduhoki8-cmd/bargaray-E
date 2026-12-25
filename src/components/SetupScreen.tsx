@@ -136,7 +136,7 @@ export default function SetupScreen({
           {!heroImgFailed ? (
             <img
               src={heroVisual}
-              alt="BARGARAY tabletop social deduction cards"
+              alt="BARGARAY-e tabletop social deduction cards"
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
               className="absolute inset-0 w-full h-full object-cover object-center"
@@ -150,10 +150,11 @@ export default function SetupScreen({
             <BrandLogo size={68} className="ring-2 ring-amber-500/30 shadow-2xl" />
             <div className="space-y-2">
               <h1
+                dir="ltr"
                 className="text-5xl font-extrabold tracking-tight text-white"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                BARGARAY
+                BARGARAY-e
               </h1>
               <p className="text-stone-300 text-base leading-relaxed max-w-xs">
                 یاریا ئیمپۆستەر ب زمانێ کوردی (بادینی) ل سەر ئێک مۆبایل. کی ژ
@@ -193,11 +194,12 @@ export default function SetupScreen({
             className="mb-4 ring-1 ring-amber-500/25 shadow-xl"
           />
           <h1
+            dir="ltr"
             className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white"
             style={{ fontFamily: "var(--font-display)" }}
             id="main-title"
           >
-            BARGARAY
+            BARGARAY-e
           </h1>
           <p
             className="text-stone-600 dark:text-stone-400 mt-2 text-sm max-w-xs leading-relaxed"
@@ -619,7 +621,7 @@ export default function SetupScreen({
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-extrabold text-stone-900 dark:text-white">
-                  یاسایێن یاریا BARGARAY
+                  یاسایێن یاریا <span dir="ltr">BARGARAY-e</span>
                 </h3>
                 <button
                   type="button"

@@ -16,7 +16,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <div
         style={{ width: size, height: size }}
         className={`rounded-xl bg-[#0F131A] border border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden ${className}`}
-        aria-label="BARGARAY logo"
+        aria-label="BARGARAY-e logo"
       >
         <svg viewBox="0 0 64 64" className="w-4/5 h-4/5" aria-hidden="true">
           <path
@@ -42,7 +42,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <img
       src="/logo.png"
-      alt="BARGARAY"
+      alt="BARGARAY-e"
       width={size}
       height={size}
       referrerPolicy="no-referrer"

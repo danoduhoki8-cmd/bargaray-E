@@ -1,4 +1,4 @@
-name: Build BARGARAY Android APK
+name: Build BARGARAY-e Android APK
 
 on:
   push:
@@ -77,7 +77,7 @@ jobs:
           npx cap sync android
           echo "sdk.dir=${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" > android/local.properties
 
-      - name: Apply BARGARAY app name, icons & dark theme
+      - name: Apply BARGARAY-e app name, icons & dark theme
         shell: bash
         run: |
           set -euo pipefail
@@ -115,8 +115,8 @@ jobs:
           cat > "$RES/values/strings.xml" <<'XML'
           <?xml version='1.0' encoding='utf-8'?>
           <resources>
-              <string name="app_name">BARGARAY</string>
-              <string name="title_activity_main">BARGARAY</string>
+              <string name="app_name">BARGARAY-e</string>
+              <string name="title_activity_main">BARGARAY-e</string>
               <string name="package_name">com.bargaray.app</string>
               <string name="custom_url_scheme">com.bargaray.app</string>
           </resources>
@@ -142,18 +142,18 @@ jobs:
           set -euo pipefail
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ../BARGARAY.apk
-          ls -lh ../BARGARAY.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../BARGARAY-e.apk
+          ls -lh ../BARGARAY-e.apk
 
-      - name: Upload BARGARAY APK Artifact
+      - name: Upload BARGARAY-e APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BARGARAY-APK
-          path: BARGARAY.apk
+          name: BARGARAY-e-APK
+          path: BARGARAY-e.apk
           retention-days: 30
 
       - name: Attach APK to GitHub Release (on version tags)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: BARGARAY.apk
+          files: BARGARAY-e.apk
