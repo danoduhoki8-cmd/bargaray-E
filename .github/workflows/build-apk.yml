@@ -71,9 +71,8 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          rm -rf android
+          npx cap add android
           npx cap sync android
           echo "sdk.dir=${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" > android/local.properties
 
@@ -117,8 +116,8 @@ jobs:
           <resources>
               <string name="app_name">BARGARAY-e</string>
               <string name="title_activity_main">BARGARAY-e</string>
-              <string name="package_name">com.bargaray.app</string>
-              <string name="custom_url_scheme">com.bargaray.app</string>
+              <string name="package_name">com.bargaray.impostor</string>
+              <string name="custom_url_scheme">com.bargaray.impostor</string>
           </resources>
           XML
 

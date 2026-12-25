@@ -30,4 +30,4 @@ npm install
 npm run build
 ```
 
-Android config lives in `capacitor.config.json` (`com.bargaray.app` · **BARGARAY-e**) and the automated APK builder lives in `.github/workflows/build-apk.yml`.
+Android config lives in `capacitor.config.json` (`com.bargaray.impostor` · **BARGARAY-e**) and the automated APK builder lives in `.github/workflows/build-apk.yml`.
