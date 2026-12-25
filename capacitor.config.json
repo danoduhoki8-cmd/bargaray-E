@@ -1,0 +1,24 @@
+{
+  "appId": "com.bargaray.app",
+  "appName": "BARGARAY",
+  "webDir": "dist",
+  "backgroundColor": "#0C0F14",
+  "android": {
+    "backgroundColor": "#0C0F14",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0C0F14",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0C0F14"
+    }
+  }
+}

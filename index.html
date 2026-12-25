@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ku" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>BARGARAY | یاریا ئیمپۆستەر</title>
+    <meta
+      name="description"
+      content="BARGARAY — یارییەکا کۆمەڵایەتی یا ئیمپۆستەر ب زمانێ کوردی (بادینی) بۆ ٣ تا ١٢ یاریزانان ل سەر ئێک مۆبایل."
+    />
+    <meta property="og:title" content="BARGARAY | یاریا ئیمپۆستەر" />
+    <meta
+      property="og:description"
+      content="یارییەکا جڤاکی یا خۆش ل سەر ئێک مۆبایل ب دیالێکتێ بادینی — کی ئیمپۆستەرە؟"
+    />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0C0F14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="BARGARAY" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('bargaray_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document
+              .querySelector('meta[name="theme-color"]')
+              ?.setAttribute('content', '#F6F5F1');
+          } else {
+            document.documentElement.classList.add('dark');
+            document
+              .querySelector('meta[name="theme-color"]')
+              ?.setAttribute('content', '#0C0F14');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

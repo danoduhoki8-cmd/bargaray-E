@@ -1,0 +1,6 @@
+{
+  "name": "BARGARAY games",
+  "description": "یارییەکا کۆمەڵایەتی بۆ ٤ یاریزانان یان پتر ل سەر ئێک مۆبایل، کو ئێک ژ وان ئیمپۆستەرە و یێن دی بێگونەهن. یاریزان دڤێت ئیمپۆستەری ئاشکەرا بکەن.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

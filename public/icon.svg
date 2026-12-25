@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BARGARAY">
+  <rect width="512" height="512" rx="104" fill="#0F131A" />
+  <path d="M96 150C148 184 202 182 256 218C310 182 364 184 416 150C424 226 392 292 316 300C284 303 268 286 256 266C244 286 228 303 196 300C120 292 88 226 96 150Z" fill="#E11D48" stroke="#F59E0B" stroke-width="18" stroke-linejoin="round" />
+  <path d="M142 204C166 218 198 220 220 242C194 252 164 246 142 204Z" fill="#0F131A" />
+  <path d="M370 204C346 218 314 220 292 242C318 252 348 246 370 204Z" fill="#0F131A" />
+  <path d="M256 296L354 352L256 446L158 352L256 296Z" fill="#E11D48" stroke="#F59E0B" stroke-width="18" stroke-linejoin="round" />
+  <circle cx="256" cy="356" r="24" fill="#0F131A" />
+  <path d="M242 372L270 372L278 416L234 416Z" fill="#0F131A" />
+</svg>
